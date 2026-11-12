@@ -1,5 +1,5 @@
-// Servicios del estudio. La lista sale de lo que Fuerza ofrece; las descripciones
-// son copy en la voz de la marca para revisar con el equipo antes de publicar.
+// Servicios del estudio: nombres y textos aprobados por Fuerza
+// («WEB FUERZA | FEEDBACK CREATIVO Y AJUSTES», 11/11/2026, punto 05).
 
 export type Service = {
   slug: string;
@@ -10,43 +10,43 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: 'branding',
-    name: 'Branding e identidad de marca',
-    desc: 'Construimos marcas desde cero o las repensamos: concepto, nombre, logo, color, tipografía y todo el sistema visual que las vuelve reconocibles.',
+    name: 'Branding',
+    desc: 'Creamos marcas que tienen algo para decir. Del concepto y el naming a su identidad visual, tono de comunicación y universo de marca.',
   },
   {
-    slug: 'manuales-de-marca',
-    name: 'Manuales de marca',
-    desc: 'Ordenamos la identidad en un brandbook claro, para que cualquiera que toque la marca la use bien, en cualquier pieza.',
+    slug: 'social-media',
+    name: 'Social Media & Estrategia Digital',
+    desc: 'Pensamos y gestionamos marcas en redes. Estrategia, creatividad, planificación, diseño, contenido y gestión de comunidades.',
   },
   {
-    slug: 'redes-sociales',
-    name: 'Gestión de redes sociales',
-    desc: 'Estrategia, calendario, diseño y comunidad. Redes con criterio propio, no por cumplir.',
+    slug: 'influencer-marketing',
+    name: 'Influencer Marketing',
+    desc: 'Conectamos marcas con creadores. Estrategia, selección de perfiles, campañas con influencers, contenido UGC y gestión integral de colaboraciones.',
   },
   {
-    slug: 'contenido',
-    name: 'Generación de contenido',
-    desc: 'Ideas, piezas y producciones pensadas para cada plataforma y para el tono de cada marca.',
-  },
-  {
-    slug: 'diseno-grafico',
-    name: 'Diseño gráfico',
-    desc: 'Packaging, piezas impresas, cartelería y todo lo que una marca necesita poner en el mundo.',
-  },
-  {
-    slug: 'paid-media',
-    name: 'Paid media',
-    desc: 'Pauta en redes planificada y medida, para que el contenido llegue a quien tiene que llegar.',
+    slug: 'content-production',
+    name: 'Content Production',
+    desc: 'Transformamos ideas en contenido. Dirección creativa, producciones fotográficas y audiovisuales, piezas para redes y campañas.',
   },
   {
     slug: 'campanas',
-    name: 'Campañas de consumo masivo',
-    desc: 'Campañas de temporada, lanzamientos y acciones que bajan el concepto a todos los puntos de contacto.',
+    name: 'Campañas & Activaciones',
+    desc: 'Creamos ideas que salen a la calle. Conceptos creativos, campañas publicitarias, lanzamientos, activaciones BTL y experiencias de marca.',
+  },
+  {
+    slug: 'paid-media',
+    name: 'Paid Media & Performance',
+    desc: 'Hacemos que las ideas lleguen más lejos. Estrategia de medios, campañas digitales, gestión de pauta y optimización de resultados.',
+  },
+  {
+    slug: 'diseno-grafico',
+    name: 'Diseño Gráfico & Comunicación Visual',
+    desc: 'Diseñamos para comunicar y destacar. Piezas digitales e impresas, campañas gráficas, presentaciones y aplicaciones de marca.',
   },
   {
     slug: 'eventos',
-    name: 'Eventos',
-    desc: 'Identidad, piezas y comunicación para eventos, antes, durante y después.',
+    name: 'Eventos & Experiencias',
+    desc: 'Llevamos la creatividad al mundo real. Conceptualización, identidad visual, comunicación y contenido para eventos y experiencias de marca.',
   },
 ];
 

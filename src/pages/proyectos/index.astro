@@ -1,77 +1,72 @@
 ---
+// Página de proyectos: texto manifiesto aprobado (pedido 09, como párrafo, no como
+// título), una señal chica «Lo que hicimos» y enseguida el mosaico de portadas.
 import Base from '../../layouts/Base.astro';
-import Brand from '../../components/Brand.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
 import { PROJECTS } from '../../data/projects';
-import { SITE } from '../../data/site';
 ---
 
 <Base
   title="Proyectos"
-  description="Identidades, manuales de marca, packaging, campañas y redes: una selección de proyectos de Fuerza Estudio Creativo."
-  headerTone="rosa"
+  description="Ser creativo es un problema. Vemos ideas donde otros ven cosas. Proyectos de branding, redes, contenido y campañas de Fuerza Estudio Creativo."
+  headerTone="negro"
 >
-  <section class="page-hero t-rosa" aria-labelledby="title">
+  <section class="t-negro work" aria-labelledby="title">
     <div class="wrap">
-      <p class="label">Proyectos</p>
-      <h1 id="title" class="display">
-        Lo que <span class="nowrap"><span class="serif-it">hicimos</span><Brand name="icon-asterisco" class="inline-mark ph-mark" /></span>
-      </h1>
-      <p class="lead page-hero__lead">
-        Identidades, manuales de marca, packaging, campañas y redes. Cada proyecto completo está en{' '}
-        <a href={SITE.social.behance.url} target="_blank" rel="noopener">nuestro Behance</a>.
-      </p>
-    </div>
-  </section>
+      <h1 id="title" class="visually-hidden">Proyectos</h1>
 
-  <section class="t-rosa list" aria-label="Todos los proyectos">
-    <div class="wrap list__grid">
-      {PROJECTS.map((p, i) => <ProjectCard project={p} index={i} />)}
+      <div class="manifesto">
+        <p>
+          Ser creativo es un problema. Vemos ideas donde otros ven cosas. No podemos evitarlo. Nos inspira lo
+          cotidiano, nos obsesionan los detalles y siempre estamos imaginando qué más se puede hacer.
+        </p>
+        <p>
+          Lo llevamos en las venas. Es ese impulso que no se apaga, esa <span class="serif-it">fuerza</span> que
+          nos mueve a pensar distinto, crear y hacer que las cosas pasen.
+        </p>
+        <p>Por suerte, ese es nuestro trabajo.</p>
+      </div>
+
+      <p class="work__cue label" id="lo-que-hicimos">
+        <span class="work__arrow" aria-hidden="true">↓</span> Lo que hicimos
+      </p>
+
+      <ProjectGrid projects={PROJECTS} cols={3} />
     </div>
   </section>
 </Base>
 
 <style>
-  .page-hero {
+  .work {
     padding-top: clamp(8rem, 18vh, 12rem);
-    padding-bottom: clamp(3rem, 6vw, 5rem);
-  }
-  .page-hero .display {
-    margin-top: 1.5rem;
-  }
-  .page-hero :global(.ph-mark) {
-    color: var(--naranja);
-    height: 0.55em;
-    vertical-align: 0.1em;
-  }
-  .page-hero__lead {
-    margin-top: 2rem;
-    max-width: 40rem;
-    color: var(--negro);
-  }
-  .page-hero__lead a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
-  }
-
-  .list {
     padding-bottom: var(--section);
   }
-  .list__grid {
+
+  .manifesto {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: clamp(2.5rem, 4vw, 3.5rem) var(--gutter);
-    color: var(--negro);
+    gap: 0.6em;
+    max-width: 52rem;
+    font-size: var(--fs-xl);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
   }
-  @media (min-width: 64rem) {
-    .list__grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .list__grid > :global(:nth-child(3n + 2)) {
-      transform: translateY(4rem);
-    }
-    .list {
-      padding-bottom: calc(var(--section) + 4rem);
+
+  .work__cue {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  }
+  .work__arrow {
+    font-family: var(--font-sans);
+    font-size: 1.1em;
+    animation: nudge 1.8s var(--ease-wave) infinite alternate;
+  }
+  @keyframes nudge {
+    to {
+      transform: translateY(0.2em);
     }
   }
 </style>

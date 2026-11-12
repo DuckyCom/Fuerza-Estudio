@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Brand from '../components/Brand.astro';
 import CircleText from '../components/CircleText.astro';
 import Marquee from '../components/Marquee.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import { featuredProjects } from '../data/projects';
 import { SERVICES } from '../data/services';
 import { SITE } from '../data/site';
@@ -27,12 +27,10 @@ const projects = featuredProjects();
       <div class="hero__bottom">
         <p class="hero__intro">
           Estudio creativo de Buenos Aires.<br />
-          Identidad de marca, redes sociales y contenido.
+          Pensamos marcas. Creamos ideas. Hacemos que pasen cosas.
         </p>
         <a class="link-arrow" href="/proyectos/">Ver proyectos <span class="arrow"></span></a>
       </div>
-
-      <Brand name="logo" class="hero__logo" />
     </div>
   </section>
 
@@ -47,23 +45,21 @@ const projects = featuredProjects();
           Somos un equipo creativo. Le damos <span class="serif-it">fuerza</span> a tu marca.
         </h2>
         <p class="lead intro__text reveal">
-          Nos especializamos en identidad de marca, estrategia de redes sociales y generación de contenido.
+          Combinamos estrategia, creatividad y diseño para construir marcas, desarrollar campañas y crear
+          contenido que conecta con las personas.
         </p>
       </div>
-      <Brand name="trazos" class="intro__trazos" />
     </div>
   </section>
 
   <!-- Proyectos -->
-  <section class="section t-rosa projects" aria-labelledby="projects-title">
+  <section class="section t-negro projects" aria-labelledby="projects-title">
     <div class="wrap">
       <div class="head">
         <h2 id="projects-title" class="h2">Proyectos</h2>
         <a class="link-arrow" href="/proyectos/">Ver todos <span class="arrow"></span></a>
       </div>
-      <div class="projects__grid">
-        {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
-      </div>
+      <ProjectGrid projects={projects} cols={2} />
     </div>
   </section>
 
@@ -92,16 +88,6 @@ const projects = featuredProjects();
     </div>
   </section>
 
-  <!-- Manifiesto -->
-  <section class="section t-fucsia statement" aria-label="Manifiesto">
-    <Brand name="swoosh-a" class="statement__swoosh" />
-    <div class="wrap">
-      <p class="statement__text serif reveal">
-        Creemos que el arte inspira y el diseño motiva.
-      </p>
-      <p class="statement__sub reveal">Estamos acá para darle forma a tus ideas.</p>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -129,7 +115,7 @@ const projects = featuredProjects();
     justify-content: flex-end;
     gap: clamp(2rem, 4vw, 3.5rem);
     padding-top: clamp(7rem, 14vh, 10rem);
-    padding-bottom: clamp(1.25rem, 3vw, 2.5rem);
+    padding-bottom: clamp(2rem, 5vw, 4rem);
   }
   .hero__top {
     display: flex;
@@ -163,9 +149,6 @@ const projects = featuredProjects();
     line-height: 1.3;
     max-width: 30rem;
   }
-  .hero :global(.hero__logo) {
-    width: 100%;
-  }
 
   @media (max-width: 47.99rem) {
     .hero__claim {
@@ -185,9 +168,6 @@ const projects = featuredProjects();
   }
 
   /* ---------- Intro ---------- */
-  .intro {
-    padding-bottom: 0;
-  }
   .intro__grid {
     position: relative;
     display: grid;
@@ -201,21 +181,13 @@ const projects = featuredProjects();
     max-width: 38rem;
     color: var(--negro);
   }
-  .intro :global(.intro__trazos) {
-    width: clamp(10rem, 22vw, 22rem);
-    color: var(--fucsia);
-    justify-self: end;
-  }
   @media (min-width: 64rem) {
     .intro__grid {
-      grid-template-columns: 12rem 1fr auto;
+      grid-template-columns: 12rem 1fr;
       align-items: start;
     }
     .intro__grid .label {
       padding-top: 1.2rem;
-    }
-    .intro :global(.intro__trazos) {
-      align-self: end;
     }
   }
 
@@ -229,20 +201,9 @@ const projects = featuredProjects();
     margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
-  /* ---------- Proyectos ---------- */
-  .projects__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: clamp(2rem, 3vw, 3rem) var(--gutter);
-    color: var(--negro);
-  }
-  @media (min-width: 64rem) {
-    .projects__grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .projects__grid > :global(:nth-child(3n + 2)) {
-      margin-top: 4rem;
-    }
+  /* ---------- Proyectos (fondo negro: tono más editorial, pedido 04) ---------- */
+  .projects {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
   }
 
   /* ---------- Servicios ---------- */
@@ -290,31 +251,4 @@ const projects = featuredProjects();
     transform: none;
   }
 
-  /* ---------- Manifiesto ---------- */
-  .statement {
-    overflow: hidden;
-  }
-  .statement :global(.statement__swoosh) {
-    position: absolute;
-    width: min(60rem, 110vw);
-    left: -12%;
-    bottom: -18%;
-    color: var(--rosa);
-    opacity: 0.6;
-  }
-  .statement .wrap {
-    position: relative;
-  }
-  .statement__text {
-    font-size: var(--fs-3xl);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    max-width: 16ch;
-    color: var(--azul);
-  }
-  .statement__sub {
-    margin-top: 2rem;
-    font-size: var(--fs-lg);
-    color: var(--negro);
-  }
 </style>

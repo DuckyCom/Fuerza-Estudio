@@ -11,9 +11,9 @@ const year = new Date().getFullYear();
       <p class="label">Contacto</p>
       <h2 class="footer__title">
         Le damos
-        <br /><Brand name="icon-ola" class="inline-mark fm fm--naranja" /> <span class="serif-it">fuerza</span>
-        <br />a tu <Brand name="icon-trazo" class="inline-mark fm fm--naranja" />
-        <br /><Brand name="icon-asterisco" class="inline-mark fm fm--fucsia" /> marca.
+        <br /><Brand name="icon-ola" class="inline-mark fm" /> <span class="serif-it">fuerza</span>
+        <br />a tu <Brand name="icon-trazo" class="inline-mark fm" />
+        <br /><Brand name="icon-asterisco" class="inline-mark fm" /> marca.
       </h2>
       <div class="footer__actions">
         <p class="lead serif">¿Tenés un proyecto en mente? Contanos.</p>
@@ -44,7 +44,7 @@ const year = new Date().getFullYear();
     </div>
 
     <a href="/" class="footer__logo" aria-label={`${SITE.name}, inicio`}>
-      <Brand name="logo" />
+      <Brand name="logo-ola" />
     </a>
 
     <div class="footer__base caps">
@@ -73,14 +73,10 @@ const year = new Date().getFullYear();
     line-height: 0.95;
     letter-spacing: -0.04em;
   }
+  /* Recursos del título en rosa, como el texto (pedido 07: sin naranja). */
   .footer :global(.fm) {
     height: 0.5em;
-  }
-  .footer :global(.fm--naranja) {
-    color: var(--naranja);
-  }
-  .footer :global(.fm--fucsia) {
-    color: var(--fucsia);
+    color: var(--rosa);
   }
 
   .footer__actions {

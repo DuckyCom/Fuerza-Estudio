@@ -1,12 +1,11 @@
 ---
-// Formulario de contacto. Manda las respuestas a un Google Form (ver CONTACT_FORM en
-// src/data/site.ts). Va sobre fondo azul: todo el texto es rosa o blanco.
-import { CONTACT_FORM, PHONE_CODES, SITE } from '../data/site';
-
-const config = JSON.stringify(CONTACT_FORM);
+// Formulario de contacto. Lo manda a /api/contacto (functions/api/contacto.ts), que lo
+// pasa al Google Form de CONTACT_FORM (src/data/site.ts) y confirma si llegó.
+// Va sobre fondo azul: todo el texto es rosa o blanco.
+import { PHONE_CODES, SITE } from '../data/site';
 ---
 
-<form class="cf" novalidate data-config={config}>
+<form class="cf" novalidate action="/api/contacto" method="post">
   <div class="cf__row">
     <div class="cf__field">
       <label for="cf-nombre">Nombre y apellido</label>
@@ -60,6 +59,13 @@ const config = JSON.stringify(CONTACT_FORM);
   </div>
 
   <p class="cf__status" role="status" aria-live="polite"></p>
+
+  <div class="cf__done" tabindex="-1">
+    <p class="cf__done-title">¡Mensaje recibido!</p>
+    <p class="cf__done-text">
+      Gracias por escribirnos. Pronto nos ponemos en contacto para empezar a darle fuerza a tus ideas.
+    </p>
+  </div>
 </form>
 
 <style>
@@ -218,35 +224,52 @@ const config = JSON.stringify(CONTACT_FORM);
     display: none;
   }
 
-  /* Enviado: queda solo el mensaje de gracias. */
-  .cf.is-sent > :not(.cf__status) {
+  .cf__status.is-error {
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--blanco);
+    border-radius: 0.85rem;
+    color: var(--blanco);
+  }
+
+  /* Enviado (solo si Google confirmó): queda el mensaje de confirmación. */
+  .cf__done {
     display: none;
   }
-  .cf.is-sent .cf__status {
+  .cf.is-sent > :not(.cf__done) {
+    display: none;
+  }
+  .cf.is-sent .cf__done {
+    display: grid;
+    gap: 1rem;
+    outline: none;
+  }
+  .cf__done-title {
+    font-size: var(--fs-2xl);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .cf__done-text {
+    max-width: 30rem;
     font-family: var(--font-serif);
     font-variation-settings: 'SOFT' 100;
     font-weight: 300;
-    font-size: var(--fs-xl);
-    line-height: 1.2;
+    font-size: var(--fs-lg);
+    line-height: 1.35;
   }
 </style>
 
 <script>
-  type Config = {
-    action: string;
-    entries: Record<'nombre' | 'empresa' | 'email' | 'telefono' | 'mensaje', string>;
-  };
-
   const MSG = {
     sending: 'Enviando…',
-    sent: '¡Gracias! Recibimos tu mensaje. Te vamos a escribir a la brevedad.',
-    error: 'No pudimos enviar el mensaje. Probá de nuevo o escribinos por Instagram.',
-    offline: 'El formulario todavía no está conectado. Mientras tanto, escribinos por Instagram.',
+    network: 'No pudimos conectarnos para enviar tu mensaje. Revisá tu conexión y tocá «Reintentar».',
+    upstream: 'No pudimos registrar tu mensaje. Tocá «Reintentar» en un momento; si sigue fallando, escribinos por Instagram.',
+    invalid: 'Revisá los datos marcados y volvé a enviar.',
+    notConfigured: 'El formulario todavía no está conectado. Mientras tanto, escribinos por Instagram.',
   };
 
   for (const form of document.querySelectorAll<HTMLFormElement>('form.cf')) {
-    const config: Config = JSON.parse(form.dataset.config ?? '{}');
     const status = form.querySelector<HTMLElement>('.cf__status')!;
+    const done = form.querySelector<HTMLElement>('.cf__done')!;
     const button = form.querySelector<HTMLButtonElement>('.cf__submit')!;
     const label = button.querySelector<HTMLElement>('.cf__label')!;
     const field = <T extends HTMLElement = HTMLInputElement>(name: string) =>
@@ -256,6 +279,11 @@ const config = JSON.stringify(CONTACT_FORM);
       el.setAttribute('aria-invalid', String(bad));
       const err = document.getElementById(el.getAttribute('aria-describedby') ?? '');
       if (err) err.textContent = bad ? (err.dataset.msg ?? '') : '';
+    };
+
+    const showStatus = (msg: string) => {
+      status.textContent = msg;
+      status.classList.toggle('is-error', msg !== '' && msg !== MSG.sending);
     };
 
     const checks: [string, (v: string) => boolean][] = [
@@ -301,45 +329,43 @@ const config = JSON.stringify(CONTACT_FORM);
         email: field('email').value.trim(),
         telefono: tel ? `${field<HTMLSelectElement>('codigo').value} ${tel}` : '',
         mensaje: field<HTMLTextAreaElement>('mensaje').value.trim(),
+        sitio: field('sitio').value,
       };
-
-      // Bot: se hace de cuenta que salió bien y no se manda nada.
-      if (field('sitio').value) {
-        form.classList.add('is-sent');
-        status.textContent = MSG.sent;
-        return;
-      }
-
-      if (!config.action) {
-        console.info('[contacto] formulario sin conectar; no se envió nada.', data);
-        status.textContent = MSG.offline;
-        return;
-      }
-
-      const body = new URLSearchParams();
-      for (const [key, value] of Object.entries(data)) {
-        const entry = config.entries[key as keyof Config['entries']];
-        if (entry && value) body.append(entry, value);
-      }
 
       button.disabled = true;
       label.textContent = MSG.sending;
-      status.textContent = '';
+      showStatus('');
+
+      let error = '';
       try {
-        // Google Forms no devuelve CORS: la respuesta es opaca y solo se detectan
-        // errores de red. Por eso se valida todo antes de mandar.
-        await fetch(config.action, { method: 'POST', mode: 'no-cors', body });
-        form.reset();
-        form.classList.add('is-sent');
-        status.textContent = MSG.sent;
-        status.setAttribute('tabindex', '-1');
-        status.focus();
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (!res.ok || !out.ok) {
+          error =
+            out.error === 'invalid' ? MSG.invalid
+            : out.error === 'not-configured' ? MSG.notConfigured
+            : MSG.upstream;
+        }
       } catch {
-        status.textContent = MSG.error;
-      } finally {
-        button.disabled = false;
-        label.textContent = 'Enviar';
+        error = MSG.network;
       }
+
+      button.disabled = false;
+      if (error) {
+        // Los datos quedan cargados para reintentar.
+        label.textContent = 'Reintentar';
+        showStatus(error);
+        return;
+      }
+
+      label.textContent = 'Enviar';
+      form.reset();
+      form.classList.add('is-sent');
+      done.focus();
     });
   }
 </script>

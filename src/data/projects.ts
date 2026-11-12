@@ -4,11 +4,13 @@
 // - `title`, `date` y `credits` (co-autores que figuran en «Owners») son literales de Behance.
 // - `services`: asignados según las áreas y tags que cada proyecto tiene en Behance.
 // - `summary`: solo donde Behance trae texto propio (hoy, EVA Dry Gin). El resto queda vacío.
-// - Imágenes: `src/data/behance-images.json`, indexadas por el id de Behance. Se sirven desde el
+// - Imágenes: `src/data/behance-images.json`, indexadas por el id de Behance. Medidas de cada
+//   portada en `behance-sizes.json` (regenerar si cambia una portada). Se sirven desde el
 //   CDN de Behance (mir-s3-cdn-cf.behance.net) en 1400 px. Ver README, «Imágenes».
 // - `tone` y `mark`: color y recurso de la portada tipográfica, que se usa solo si no hay imagen.
 
 import images from './behance-images.json';
+import sizes from './behance-sizes.json';
 
 export type Tone = 'azul' | 'rosa' | 'fucsia' | 'naranja' | 'negro';
 export type Mark = 'ola' | 'trazo' | 'asterisco' | 'isotipo';
@@ -31,11 +33,14 @@ type ProjectInput = {
 export type Project = ProjectInput & {
   behance: string;
   cover?: string;
+  /** Ancho y alto reales de la portada (behance-sizes.json), para no recortarla. */
+  coverSize?: [number, number];
   gallery: string[];
 };
 
 const CDN = 'https://mir-s3-cdn-cf.behance.net/project_modules/';
 const imgs = images as Record<string, string[]>;
+const dims = sizes as unknown as Record<string, [number, number]>;
 
 const INPUT: ProjectInput[] = [
   {
@@ -55,7 +60,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'Otoro-Brandbook',
     title: 'Otoro Brandbook',
     date: '2024-11',
-    services: ['branding', 'manuales-de-marca'],
+    services: ['branding'],
     tone: 'negro',
     mark: 'ola',
     featured: true,
@@ -114,7 +119,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'Fuking-Cantina',
     title: 'Fuking Cantina',
     date: '2023-03',
-    services: ['redes-sociales', 'contenido'],
+    services: ['social-media', 'content-production'],
     credits: ['Rosario Narvaja'],
     tone: 'naranja',
     mark: 'trazo',
@@ -136,7 +141,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'Social-Media-Design',
     title: 'Social Media Design',
     date: '2023-03',
-    services: ['redes-sociales', 'contenido'],
+    services: ['social-media', 'content-production'],
     credits: ['Rosario Narvaja'],
     summary: 'Selección de piezas para redes sociales.',
     tone: 'fucsia',
@@ -161,7 +166,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'Mauer-Bar',
     title: 'Mauer Bar',
     date: '2023-03',
-    services: ['redes-sociales', 'contenido'],
+    services: ['social-media', 'content-production'],
     credits: ['Rosario Narvaja'],
     tone: 'negro',
     mark: 'ola',
@@ -172,7 +177,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'FUERZA',
     title: 'Fuerza',
     date: '2023-03',
-    services: ['branding', 'manuales-de-marca'],
+    services: ['branding'],
     credits: ['Manuel Blanco', 'Agustina Forchiniti'],
     tone: 'rosa',
     mark: 'ola',
@@ -183,7 +188,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'Fika-Botanicos',
     title: 'Fika Botánicos',
     date: '2023-03',
-    services: ['redes-sociales', 'contenido'],
+    services: ['social-media', 'content-production'],
     credits: ['Brenda González'],
     tone: 'rosa',
     mark: 'trazo',
@@ -194,7 +199,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'LARTISAN',
     title: "L'Artisan",
     date: '2023-03',
-    services: ['redes-sociales', 'contenido'],
+    services: ['social-media', 'content-production'],
     tone: 'naranja',
     mark: 'isotipo',
   },
@@ -214,7 +219,7 @@ const INPUT: ProjectInput[] = [
     behanceSlug: 'Gibbo',
     title: 'Gibbo',
     date: '2023-01',
-    services: ['branding', 'redes-sociales'],
+    services: ['branding', 'social-media'],
     tone: 'azul',
     mark: 'ola',
   },
@@ -232,11 +237,13 @@ const INPUT: ProjectInput[] = [
 ];
 
 export const PROJECTS: Project[] = INPUT.map((p) => {
-  const gallery = (imgs[p.behanceId] ?? []).map((path) => CDN + path);
+  const paths = imgs[p.behanceId] ?? [];
+  const gallery = paths.map((path) => CDN + path);
   return {
     ...p,
     behance: `https://www.behance.net/gallery/${p.behanceId}/${p.behanceSlug}`,
     cover: gallery[0],
+    coverSize: paths[0] ? dims[paths[0]] : undefined,
     gallery,
   };
 });

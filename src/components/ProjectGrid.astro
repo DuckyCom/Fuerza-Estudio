@@ -1,0 +1,102 @@
+---
+// Mosaico de proyectos: portadas grandes, muy juntas y sin texto encima ni debajo.
+// Cada portada conserva su proporción (referencia: quecalido.com/work). Las que son
+// tiras muy largas (páginas enteras de Behance) se cortan a 4:5 desde arriba.
+// Al hacer clic se abre la ficha del proyecto.
+//
+// Para respetar el orden (los más nuevos arriba), cada proyecto va a la columna más
+// corta en ese momento. Como la cantidad de columnas cambia con el ancho, se arma una
+// versión por cantidad de columnas y el CSS muestra la que corresponde.
+import ProjectTile from './ProjectTile.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  projects: Project[];
+  /** Columnas en pantallas grandes. */
+  cols?: 2 | 3;
+}
+const { projects, cols = 3 } = Astro.props;
+
+const MIN_RATIO = 4 / 5;
+const ratioOf = (p: Project) => (p.coverSize ? Math.max(p.coverSize[0] / p.coverSize[1], MIN_RATIO) : MIN_RATIO);
+
+type Item = { project: Project; ratio: number; index: number };
+const items: Item[] = projects.map((project, index) => ({ project, ratio: ratioOf(project), index }));
+
+const distribute = (n: number) => {
+  const columns: Item[][] = Array.from({ length: n }, () => []);
+  const heights = new Array(n).fill(0);
+  for (const item of items) {
+    const shortest = heights.indexOf(Math.min(...heights));
+    columns[shortest].push(item);
+    heights[shortest] += 1 / item.ratio;
+  }
+  return columns;
+};
+
+const variants = (cols === 3 ? [1, 2, 3] : [1, 2]).map((n) => ({ n, columns: distribute(n) }));
+---
+
+<div class:list={['grid', `grid--${cols}`]}>
+  {
+    variants.map(({ n, columns }) => (
+      <div class:list={['mason', `mason--${n}`]}>
+        {columns.map((col) => (
+          <ul role="list" class="mason__col">
+            {col.map(({ project, ratio, index }) => (
+              <li>
+                <ProjectTile project={project} ratio={ratio} eager={index < 2} />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    --gap: clamp(0.375rem, 0.25rem + 0.4vw, 0.625rem);
+  }
+  .mason {
+    display: none;
+    gap: var(--gap);
+    align-items: start;
+  }
+  .mason__col {
+    display: grid;
+    gap: var(--gap);
+    min-width: 0;
+  }
+
+  /* Qué versión se ve según el ancho */
+  .mason--1 {
+    display: grid;
+  }
+  @media (min-width: 40rem) {
+    .mason--1 {
+      display: none;
+    }
+    .mason--2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 64rem) {
+    .grid--3 .mason--2 {
+      display: none;
+    }
+    .mason--3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Al pasar por una portada, las otras bajan un poco para que esa se destaque. */
+  @media (hover: hover) {
+    .mason:has(:global(.tile:hover)) :global(.tile:not(:hover) img) {
+      filter: brightness(0.7);
+    }
+  }
+</style>

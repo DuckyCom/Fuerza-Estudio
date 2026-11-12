@@ -1,0 +1,63 @@
+---
+// Una portada del mosaico (ProjectGrid): solo la imagen, con link a la ficha.
+import ProjectCover from './ProjectCover.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  ratio?: number;
+  eager?: boolean;
+}
+const { project: p, ratio, eager = false } = Astro.props;
+---
+
+<a href={`/proyectos/${p.slug}/`} class="tile" aria-label={p.title}>
+  {
+    p.cover && p.coverSize && ratio ? (
+      <span class="tile__frame" style={`aspect-ratio: ${ratio}`}>
+        <img
+          src={p.cover}
+          width={p.coverSize[0]}
+          height={p.coverSize[1]}
+          alt=""
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </span>
+    ) : (
+      <ProjectCover project={p} />
+    )
+  }
+</a>
+
+<style>
+  .tile {
+    display: block;
+    border-radius: 0.875rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .tile:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  .tile__frame {
+    display: block;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .tile__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition:
+      transform 0.9s var(--ease-out),
+      filter 0.4s;
+  }
+  .tile:hover img,
+  .tile:focus-visible img {
+    transform: scale(1.03);
+  }
+</style>

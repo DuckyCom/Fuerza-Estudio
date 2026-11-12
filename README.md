@@ -67,8 +67,12 @@ La primera imagen es la portada. Se dejó afuera un GIF de 26 MB de Mauer Bar.
 
 ### Formulario de contacto
 
-El formulario del pie (`src/components/ContactForm.astro`) manda las respuestas a un
-**Google Form**, y el Google Form las vuelca en su hoja de cálculo. No hay servidor propio.
+El formulario del pie (`src/components/ContactForm.astro`) manda los datos a
+`/api/contacto`, una **Cloudflare Pages Function** (`functions/api/contacto.ts`) que los
+reenvía al **Google Form** desde el servidor; el Google Form los vuelca en su hoja.
+Pasa por el servidor porque desde el navegador Google no deja saber si el envío salió bien:
+así el sitio muestra «¡Mensaje recibido!» solo si Google confirmó, y si no, un error
+específico con «Reintentar» (los datos quedan cargados).
 
 **Lo que tiene que tener el Google Form:**
 
@@ -104,11 +108,13 @@ configuración, la hoja de respuestas, y escribe el bloque `CONTACT_FORM` listo 
 `entry.NNNN=` por pregunta). En `CONTACT_FORM`, `action` es el link del form cambiando
 `/viewform…` por `/formResponse`, y cada `entry.NNNN` va en su campo.
 
-El teléfono llega armado en una sola respuesta (`+54 11 2345 6789`). Google no le contesta
-al navegador si el envío salió bien (la respuesta es opaca), así que el sitio valida todo
-antes de mandar y muestra «¡Gracias!» si no hubo error de red. Probarlo una vez y ver que
-la fila aparezca en la hoja. Mientras `action` esté vacío, el form avisa que no está
-conectado y deriva a Instagram. Tiene un campo trampa oculto para bots.
+El teléfono llega armado en una sola respuesta (`+54 11 2345 6789`). La función valida lo
+mismo que el navegador y descarta a los bots (campo trampa oculto). Mientras `action` esté
+vacío, el form avisa que no está conectado y deriva a Instagram.
+
+**Probarlo en local:** `npm run dev` no corre la función (es de Cloudflare). Usar
+`npm run build` y `npx wrangler pages dev dist` → http://localhost:8788. Ojo: un envío real
+desde ahí carga una fila en la hoja.
 
 ## Marca
 
@@ -159,7 +165,7 @@ y cambiar `--font-sans` / `--font-serif` en `src/styles/tokens.css`.
 | **Descripción de cada proyecto** (en Behance no hay texto, salvo EVA) | `src/data/projects.ts` → `summary` |
 | **Revisar los servicios asignados** a cada proyecto (salen de los tags de Behance) | `src/data/projects.ts` → `services` |
 | **Decidir si las imágenes se quedan en el CDN de Behance o se bajan al repo** | ver «Proyectos e imágenes» |
-| **Descripciones de servicios**: son copy propuesto, revisar con el equipo | `src/data/services.ts` |
+| **Fotos del equipo** (blanco y negro) para la sección «Somos un equipo creativo» / el espacio del manifiesto que se sacó (feedback 11/11, puntos 02 y 06) | falta la carpeta |
 | **Mail de contacto** (vacío = no se muestra) | `src/data/site.ts` → `email` |
 | **Dominio** (`fuerzaestudio.com` sale de las tarjetas del brandbook) | `src/data/site.ts` y `public/robots.txt` |
 | **Colores**: confirmar cuál HEX vale (ver arriba) | `src/styles/tokens.css` |
@@ -170,10 +176,12 @@ y cambiar `--font-sans` / `--font-serif` en `src/styles/tokens.css`.
 ```
 ├── astro.config.mjs
 ├── docs/brand/                 brandbook 2024 (PDF)
+├── functions/api/contacto.ts   envío del formulario al Google Form (Cloudflare)
+├── scripts/                    crear-google-form.gs (Apps Script)
 ├── public/                     favicon, robots, _headers
 └── src/
     ├── assets/brand/           SVG de marca extraídos del brandbook
-    ├── components/             Brand, Header, Footer, Marquee, CircleText, ProjectCard, ProjectCover
+    ├── components/             Brand, Header, Footer, Marquee, CircleText, ContactForm, ProjectGrid/Tile, ProjectCard, ProjectCover
     ├── data/                   site.ts, projects.ts, services.ts  ← contenido
     ├── layouts/Base.astro      <head>, fuentes, header y footer
     ├── pages/                  index, servicios, proyectos/, 404, sitemap.xml
