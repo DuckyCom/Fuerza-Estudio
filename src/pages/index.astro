@@ -27,7 +27,8 @@ const projects = featuredProjects();
       <div class="hero__bottom">
         <p class="hero__intro">
           Estudio creativo de Buenos Aires.<br />
-          Pensamos marcas. Creamos ideas. Hacemos que pasen cosas.
+          Pensamos marcas. Creamos ideas.<br />
+          Hacemos que pasen cosas.
         </p>
         <a class="link-arrow" href="/proyectos/">Ver proyectos <span class="arrow"></span></a>
       </div>
@@ -42,11 +43,11 @@ const projects = featuredProjects();
       <p class="label">Estudio</p>
       <div>
         <h2 id="intro-title" class="h1 reveal">
-          Somos un equipo creativo. Le damos <span class="serif-it">fuerza</span> a tu marca.
+          Somos un equipo creativo.<br class="br-lg" /> Le damos <span class="serif-it">fuerza</span> a tu marca.
         </h2>
         <p class="lead intro__text reveal">
-          Combinamos estrategia, creatividad y diseño para construir marcas, desarrollar campañas y crear
-          contenido que conecta con las personas.
+          Combinamos estrategia, creatividad y diseño<br class="br-lg" /> para construir marcas, desarrollar
+          campañas<br class="br-lg" /> y crear contenido que conecta con las personas.
         </p>
       </div>
     </div>
@@ -127,7 +128,7 @@ const projects = featuredProjects();
   .hero__claim {
     font-size: var(--fs-4xl);
     font-weight: 400;
-    line-height: 0.9;
+    line-height: 0.8;
     letter-spacing: -0.045em;
   }
   .hero__claim .serif-it {
@@ -179,6 +180,21 @@ const projects = featuredProjects();
   .intro__text {
     margin-top: 2rem;
     max-width: 38rem;
+  }
+  /* En pantallas grandes, cortes de línea fijos (pedido de diseño 17/11). */
+  .intro :global(.br-lg) {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .intro__grid h2,
+    .intro__text {
+      max-width: none;
+    }
+    .intro :global(.br-lg) {
+      display: inline;
+    }
+  }
+  .intro__text {
     color: var(--negro);
   }
   @media (min-width: 64rem) {

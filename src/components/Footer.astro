@@ -117,9 +117,12 @@ const year = new Date().getFullYear();
     display: block;
     margin-top: clamp(3rem, 8vw, 6rem);
   }
+  /* Logo de margen a margen en celeste, para que no contraste tanto con el azul
+     (opción de diseño, Brenda 17/11). */
   .footer__logo :global(.brand) {
     display: block;
     width: 100%;
+    color: var(--celeste);
   }
 
   .footer__base {

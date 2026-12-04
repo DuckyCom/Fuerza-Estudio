@@ -21,11 +21,13 @@
 
   /* Tonos de apoyo derivados (solo para estados y bordes) */
   --azul-hondo: #1f00b8;
+  /* Celeste: el azul claro del gradiente azul del brandbook (pág. 6). Logo del pie. */
+  --celeste: #1b8cff;
   --rosa-hondo: #efc3c9;
   --linea: color-mix(in srgb, currentColor 22%, transparent);
 
   /* Gradientes (brandbook pág. 6) */
-  --grad-azul: radial-gradient(120% 90% at 85% 100%, #1b8cff 0%, #2c00fa 55%);
+  --grad-azul: radial-gradient(120% 90% at 85% 100%, var(--celeste) 0%, #2c00fa 55%);
   --grad-naranja: radial-gradient(110% 90% at 90% 100%, #e03a10 0%, #ff5500 60%);
   --grad-rosa: linear-gradient(120deg, #fde6f4 0%, #f8d7db 55%, #f3c6e8 100%);
   --grad-fucsia: radial-gradient(110% 100% at 30% 80%, #f9a3d6 0%, #f174c3 60%, #e06db7 100%);
