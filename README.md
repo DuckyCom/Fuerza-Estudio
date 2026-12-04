@@ -165,7 +165,7 @@ y cambiar `--font-sans` / `--font-serif` en `src/styles/tokens.css`.
 | **Descripción de cada proyecto** (en Behance no hay texto, salvo EVA) | `src/data/projects.ts` → `summary` |
 | **Revisar los servicios asignados** a cada proyecto (salen de los tags de Behance) | `src/data/projects.ts` → `services` |
 | **Decidir si las imágenes se quedan en el CDN de Behance o se bajan al repo** | ver «Proyectos e imágenes» |
-| **Fotos del equipo** (blanco y negro) para la sección «Somos un equipo creativo» / el espacio del manifiesto que se sacó (feedback 11/11, puntos 02 y 06) | falta la carpeta |
+| **Fotos del equipo**: hoy va la grupal en BYN (`public/equipo/`). Si quieren individuales, falta la selección | `src/pages/index.astro` → `.intro__team` |
 | **Mail de contacto** (vacío = no se muestra) | `src/data/site.ts` → `email` |
 | **Dominio** (`fuerzaestudio.com` sale de las tarjetas del brandbook) | `src/data/site.ts` y `public/robots.txt` |
 | **Colores**: confirmar cuál HEX vale (ver arriba) | `src/styles/tokens.css` |

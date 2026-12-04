@@ -50,6 +50,20 @@ const projects = featuredProjects();
           campañas<br class="br-lg" /> y crear contenido que conecta con las personas.
         </p>
       </div>
+
+      <!-- Foto del equipo (Agus, 18/11). Original en Drive; acá, versiones webp optimizadas. -->
+      <figure class="intro__team reveal">
+        <img
+          src="/equipo/fuerza-equipo-2026-1200.webp"
+          srcset="/equipo/fuerza-equipo-2026-1200.webp 1200w, /equipo/fuerza-equipo-2026-2400.webp 2400w"
+          sizes="(min-width: 90rem) 84rem, 94vw"
+          width="2400"
+          height="1600"
+          alt="El equipo de Fuerza en blanco y negro, haciendo fuerza con el brazo."
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
     </div>
   </section>
 
@@ -205,6 +219,19 @@ const projects = featuredProjects();
     .intro__grid .label {
       padding-top: 1.2rem;
     }
+  }
+
+  .intro__team {
+    grid-column: 1 / -1;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--rosa-hondo);
+  }
+  .intro__team img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   /* ---------- Encabezado de sección ---------- */
