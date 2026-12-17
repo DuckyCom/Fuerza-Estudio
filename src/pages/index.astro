@@ -115,9 +115,9 @@ const projects = featuredProjects();
   }
   .hero :global(.hero__swoosh) {
     position: absolute;
-    width: max(46rem, 72vw);
-    left: 40%;
-    top: 16%;
+    width: max(40rem, 58vw);
+    left: 49%;
+    top: 20%;
     color: var(--fucsia);
     opacity: 0.95;
     transform: rotate(-6deg);
@@ -144,7 +144,7 @@ const projects = featuredProjects();
   .hero__claim {
     font-size: var(--fs-4xl);
     font-weight: 400;
-    line-height: 0.8;
+    line-height: 0.7;
     letter-spacing: -0.045em;
   }
   .hero__claim .serif-it {
@@ -173,9 +173,11 @@ const projects = featuredProjects();
       font-size: max(var(--fs-4xl), 17vw);
     }
     .hero :global(.hero__swoosh) {
-      width: 135vw;
-      left: -12%;
-      top: 34%;
+      /* En vertical no hay lugar entre el claim y la bajada: el trazo va arriba,
+         apuntando al sello, sin tocar el texto. */
+      width: min(62vw, 22rem);
+      left: 0;
+      top: 12%;
     }
   }
 
