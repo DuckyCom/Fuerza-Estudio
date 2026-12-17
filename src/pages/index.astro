@@ -41,7 +41,7 @@ const projects = featuredProjects();
   <section class="section t-rosa intro" aria-labelledby="intro-title">
     <div class="wrap intro__grid">
       <p class="label">Estudio</p>
-      <div>
+      <div class="intro__body">
         <h2 id="intro-title" class="h1 reveal">
           Somos un equipo creativo.<br class="br-lg" /> Le damos <span class="serif-it">fuerza</span> a tu marca.
         </h2>
@@ -132,9 +132,11 @@ const projects = featuredProjects();
     padding-top: clamp(7rem, 14vh, 10rem);
     padding-bottom: clamp(2rem, 5vw, 4rem);
   }
+  /* El claim va centrado en el alto disponible (más abajo que arriba, pedido 17/11);
+     el sello circular queda arriba. */
   .hero__top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 2rem;
     flex: 1;
@@ -151,6 +153,7 @@ const projects = featuredProjects();
   .hero :global(.hero__circle) {
     width: clamp(6.5rem, 4rem + 8vw, 11rem);
     flex: none;
+    align-self: flex-start;
   }
   .hero__bottom {
     display: flex;
@@ -206,6 +209,14 @@ const projects = featuredProjects();
     }
     .intro :global(.br-lg) {
       display: inline;
+    }
+    /* Que cada línea del título entre entera en la columna a cualquier ancho y zoom:
+       la línea más larga mide ~11,7em, así que el cuerpo se topea en 8% del ancho. */
+    .intro__body {
+      container-type: inline-size;
+    }
+    .intro__grid h2 {
+      font-size: min(var(--fs-3xl), 8cqi);
     }
   }
   .intro__text {
